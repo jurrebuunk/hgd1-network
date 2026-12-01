@@ -25,6 +25,7 @@ Everything between VLANs is denied unless listed.
 | infra (20) | Internet, DNS and NTP on OPNsense | Other internal |
 | infra: `10.10.20.11–13` only | mgmt, k8s, users (remote access) | storage (not routed) |
 | k8s (40) | Internet, DNS and NTP on OPNsense | mgmt, infra, users |
+| k8s (40) | TCP 8000 to `10.10.20.50` (Laya on `hgd1-gpu1`, below) | – |
 | users (100) | Internet; TCP 80/443 to k8s load balancers `.200–.249` | mgmt, infra, k8s nodes |
 | WAN (home) | Sunshine forwards to `10.10.100.50` (below) | Everything else |
 
@@ -32,6 +33,17 @@ The remote-access exception uses the OPNsense aliases `HGD1_TUNNEL_HOSTS`
 (`10.10.20.11–13`) and `HGD1_TUNNEL_DESTS` (`10.10.10.0/24`,
 `10.10.40.0/24`, `10.10.100.0/24`), in a rule placed above "INFRA deny other
 private destinations".
+
+## Workload rules
+
+Exceptions for k3s workloads, each placed above the interface's "deny other
+private destinations" rule.
+
+| Interface | Proto | Source | Destination | Why |
+| --- | --- | --- | --- | --- |
+| K8S | TCP | K8S net (`10.10.40.0/24`) | `10.10.20.50:8000` | Bifrost (`hgd1-bifrost`) reaches the Laya decision API on `hgd1-gpu1`. Source is the whole K8S net because pods can run on any node and leave with its address. Laya requires an API key. |
+
+Description in OPNsense: "HGD1: K8S to hgd1-gpu1 Laya API for Bifrost".
 
 ## WAN forwards
 
