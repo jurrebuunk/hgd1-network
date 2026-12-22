@@ -43,7 +43,6 @@ private destinations" rule.
 | Interface | Proto | Source | Destination | Why |
 | --- | --- | --- | --- | --- |
 | K8S | TCP | K8S net (`10.10.40.0/24`) | `10.10.20.50:8000` | Bifrost (`hgd1-bifrost`) reaches the Laya decision API on `hgd1-gpu1`. Source is the whole K8S net because pods can run on any node and leave with its address. Laya requires an API key. |
-
 | K8S | TCP | K8S net (`10.10.40.0/24`) | `10.10.20.51:25565` | `cloudflared` of the tunnel `hgd1-internal` carries `mc.buunk.org` (WARP only) to the temporary Minecraft microVM on `hgd1-gpu1`. Delete with the VM. |
 
 Descriptions in OPNsense: "HGD1: K8S to hgd1-gpu1 Laya API for Bifrost",
