@@ -45,6 +45,7 @@ Kept free: `10.42.0.0/16` (k3s pods) and `10.43.0.0/16` (k3s services).
 | `10.10.40.200–249` | Kubernetes load balancers (later, LAN-only services) |
 | `10.10.100.100–249` | DHCP on users |
 | `10.10.100.50` | `win11-gaming` on `hgd1-gpu1` (Sunshine forwards) |
+| `10.10.20.51` | `hgd1-minecraft`, temporary Minecraft microVM on `hgd1-gpu1` (`nix-hgd1-gpu1` `vms/minecraft`) |
 
 ## Switch ports
 
